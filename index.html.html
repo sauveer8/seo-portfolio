@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #1a1a24;
+    --border: #242430;
+    --accent: #d4a853;
+    --accent2: #e8c070;
+    --text: #f0ede8;
+    --muted: #7a7a8a;
+    --dim: #3a3a4a;
+    --green: #4ade80;
+    --blue: #60a5fa;
+    --red: #f87171;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow: hidden;
+    cursor: default;
+    user-select: none;
+  }
+
+  /* ─── SHELL ─── */
+  .shell {
+    display: grid;
+    grid-template-rows: 48px 1fr 56px;
+    height: 100vh;
+  }
+
+  /* ─── TOP BAR ─── */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    z-index: 10;
+  }
+  .topbar-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 17px;
+    letter-spacing: 3px;
+    color: var(--accent);
+  }
+  .topbar-nav {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .nav-pill {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    background: transparent;
+    border: none;
+    white-space: nowrap;
+  }
+  .nav-pill:hover { color: var(--text); background: var(--surface2); }
+  .nav-pill.active { color: var(--bg); background: var(--accent); }
+
+  .topbar-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* ─── STAGE ─── */
+  .stage {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ─── SLIDES ─── */
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 40px 48px;
+    display: none;
+    flex-direction: column;
+    gap: 24px;
+    overflow-y: auto;
+    animation: fadeIn 0.35s ease;
+  }
+  .slide.active { display: flex; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SHARED COMPONENTS ─── */
+  .slide-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .slide-tag::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .slide-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 0.95;
+    letter-spacing: 1px;
+    color: var(--text);
+  }
+
+  .slide-title span { color: var(--accent); }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .chip.accent { border-color: var(--accent); color: var(--accent); background: rgba(212,168,83,0.06); }
+  .chip.green  { border-color: #2d6a3f; color: var(--green); background: rgba(74,222,128,0.06); }
+  .chip.blue   { border-color: #1e4080; color: var(--blue);  background: rgba(96,165,250,0.06); }
+
+  .divider { height: 1px; background: var(--border); flex-shrink: 0; }
+
+  /* ─── CASE STUDY SLIDE ─── */
+  .cs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    flex: 1;
+  }
+  .cs-col { display: flex; flex-direction: column; gap: 16px; }
+
+  .cs-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cs-block-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .cs-block p {
+    font-size: 13px;
+    line-height: 1.65;
+    color: #b0adb8;
+  }
+  .cs-block p em { color: var(--text); font-style: normal; font-weight: 500; }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .stat-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px;
+    text-align: center;
+  }
+  .stat-box .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 30px;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-box .lbl {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.3;
+  }
+
+  .cs-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .timeline-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+  .timeline-item p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #b0adb8;
+  }
+  .timeline-item p strong { color: var(--text); font-weight: 500; }
+
+  /* ─── AWARD SLIDE ─── */
+  .award-hero {
+    display: flex;
+    gap: 40px;
+    align-items: stretch;
+    flex: 1;
+  }
+  .award-left {
+    flex: 0 0 300px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .award-left::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    left: -60px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(212,168,83,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .award-trophy {
+    font-size: 64px;
+    filter: drop-shadow(0 0 20px rgba(212,168,83,0.4));
+  }
+  .award-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    line-height: 1.1;
+  }
+  .award-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 2px;
+  }
+  .award-badge {
+    background: rgba(212,168,83,0.1);
+    border: 1px solid rgba(212,168,83,0.3);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .award-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .award-desc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    flex: 1;
+  }
+  .award-desc p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #b0adb8;
+  }
+  .award-desc p em { color: var(--text); font-style: normal; }
+
+  .award-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .award-col {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+  }
+  .award-col h4 {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 10px;
+  }
+  .award-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .award-col li {
+    font-size: 12.5px;
+    color: #b0adb8;
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+  }
+  .award-col li::before {
+    content: '→';
+    color: var(--accent);
+    flex-shrink: 0;
+    font-size: 11px;
+    margin-top: 1px;
+  }
+
+  /* ─── SEO OS SLIDE ─── */
+  .os-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    flex: 1;
+  }
+  .os-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.2s;
+    cursor: default;
+  }
+  .os-card:hover { border-color: var(--dim); }
+  .os-card-icon { font-size: 22px; }
+  .os-card-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .os-card-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .os-card-items li {
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    line-height: 1.4;
+  }
+  .os-card-items li::before {
+    content: '·';
+    color: var(--accent);
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+
+  /* ─── DEMO SLIDE ─── */
+  .demo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    flex: 1;
+  }
+  .demo-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.25s, transform 0.2s;
+  }
+  .demo-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .demo-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle at top right, rgba(212,168,83,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .demo-card-header { display: flex; justify-content: space-between; align-items: flex-start; }
+  .demo-card-icon { font-size: 28px; }
+  .demo-card-arrow {
+    font-size: 16px;
+    color: var(--dim);
+    transition: color 0.2s, transform 0.2s;
+  }
+  .demo-card:hover .demo-card-arrow { color: var(--accent); transform: translate(2px, -2px); }
+
+  .demo-card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: var(--text);
+    line-height: 1;
+  }
+  .demo-card-desc {
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--muted);
+    flex: 1;
+  }
+  .demo-card-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .demo-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.5px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .demo-card-cta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent);
+    opacity: 0;
+    transition: opacity 0.2s;
+    margin-top: auto;
+  }
+  .demo-card:hover .demo-card-cta { opacity: 1; }
+
+  /* ─── BOTTOM BAR ─── */
+  .bottombar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .bb-dots {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .bb-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--dim);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .bb-dot.active { background: var(--accent); width: 20px; border-radius: 3px; }
+
+  .bb-controls { display: flex; gap: 8px; }
+  .bb-btn {
+    width: 32px; height: 32px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+  }
+  .bb-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .bb-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+  .bb-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .demo-card-soon {
+    cursor: default;
+    pointer-events: none;
+  }
+  .demo-card-soon:hover {
+    border-color: var(--border) !important;
+    transform: none !important;
+  }
+
+  /* scrollbar */
+  .slide::-webkit-scrollbar { width: 4px; }
+  .slide::-webkit-scrollbar-track { background: transparent; }
+  .slide::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-logo">SAUVEER RAMAN <span style="color:var(--muted);font-size:11px;letter-spacing:2px;font-family:'DM Mono',monospace;font-weight:400;margin-left:10px;">REVENUE-FOCUSED SEO</span></div>
+    <nav class="topbar-nav" id="nav">
+      <button class="nav-pill active" onclick="goTo(0)">Intro</button>
+      <button class="nav-pill" onclick="goTo(1)">Case Study 01</button>
+      <button class="nav-pill" onclick="goTo(2)">Case Study 02</button>
+      <button class="nav-pill" onclick="goTo(3)">Afaq Award</button>
+      <button class="nav-pill" onclick="goTo(4)">SEO OS</button>
+      <button class="nav-pill" onclick="goTo(5)">Demo Work</button>
+      <button class="nav-pill" onclick="goTo(6)">Contact</button>
+    </nav>
+    <div class="topbar-count" id="slideCount">01 / 05</div>
+  </header>
+
+  <!-- STAGE -->
+  <main class="stage">
+
+    <!-- ═══ SLIDE 1 — INTRO ═══ -->
+    <section class="slide active" id="slide-0">
+      <div class="slide-tag">Introduction</div>
+      <div class="slide-title">Sauveer <span>Raman</span></div>
+      <p style="font-size:14px;color:var(--muted);max-width:560px;line-height:1.7;margin-top:-8px;">Revenue-focused SEO professional with 3–4 years of agency experience driving measurable organic growth across global markets.</p>
+
+      <div class="divider"></div>
+
+      <div class="cs-grid" style="flex:1;">
+        <div class="cs-col" style="gap:14px;">
+
+          <div class="cs-block">
+            <div class="cs-block-label">What I Do</div>
+            <p>I build and execute SEO strategies that connect organic search to business outcomes — registrations, leads, and revenue. My work spans the full stack: <em>technical audits, content architecture, link acquisition, LLM visibility,</em> and stakeholder reporting. I don't just optimise pages — I build systems that compound over time.</p>
+          </div>
+
+          <div class="cs-block">
+            <div class="cs-block-label">Where I've Worked</div>
+            <p>Agency-side, working across <em>global markets</em> with clients ranging from large-scale B2B trade platforms and international exhibitions to emerging D2C brands. I've led campaigns where organic became the <em>top acquisition channel</em> — outperforming paid within a single show cycle.</p>
+          </div>
+
+        </div>
+        <div class="cs-col" style="gap:14px;">
+
+          <div class="stat-row" style="grid-template-columns:repeat(2,1fr);">
+            <div class="stat-box">
+              <div class="num" style="font-size:22px;">3–4</div>
+              <div class="lbl">Years of SEO Experience</div>
+            </div>
+            <div class="stat-box">
+              <div class="num" style="font-size:22px;">Global</div>
+              <div class="lbl">Markets Served</div>
+            </div>
+            <div class="stat-box">
+              <div class="num" style="font-size:22px;">Full</div>
+              <div class="lbl">Stack SEO Coverage</div>
+            </div>
+            <div class="stat-box">
+              <div class="num" style="font-size:22px;">1×</div>
+              <div class="lbl">Industry Award Winner</div>
+            </div>
+          </div>
+
+          <div class="cs-block">
+            <div class="cs-block-label">Core Specialisations</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;">
+              <span class="chip accent">Technical SEO</span>
+              <span class="chip accent">Content Strategy</span>
+              <span class="chip accent">LLM Visibility</span>
+              <span class="chip accent">Link Acquisition</span>
+              <span class="chip accent">SEO Reporting</span>
+              <span class="chip accent">SERP Features</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <p style="font-size:11px;color:var(--dim);letter-spacing:0.5px;">Use arrow keys or the nav above to explore →</p>
+    </section>
+
+    <!-- ═══ SLIDE 2 — CASE STUDY 01 ═══ -->
+    <section class="slide" id="slide-1">
+      <div class="slide-tag">Case Study 01</div>
+      <div class="slide-title">Global <span>F&B Trade Event</span></div>
+      <div class="cs-meta">
+        <span class="chip accent">Industry: Events &amp; Exhibitions</span>
+        <span class="chip">Duration: 4 months</span>
+        <span class="chip">Region: UAE / Dubai</span>
+        <span class="chip green">Completed</span>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="num">+61%</div>
+          <div class="lbl">Organic Sessions YoY</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">36%</div>
+          <div class="lbl">Registrations via Organic</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">+72%</div>
+          <div class="lbl">GSC Clicks YoY</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="cs-grid">
+        <div class="cs-col">
+          <div class="cs-block">
+            <div class="cs-block-label">The Challenge</div>
+            <p>One of the world's largest F&B trade events had <em>strong brand equity</em> but significant technical debt holding back organic growth. Critical pages had LCP scores above 10s, a broken sitelink was serving an <em>IIS Windows Server error</em> to branded searchers, and old exhibitor pages were cannibalising new ones — wasting crawl budget on stale URLs.</p>
+          </div>
+          <div class="cs-block">
+            <div class="cs-block-label">Strategy Deployed</div>
+            <div class="timeline-item"><div class="timeline-dot"></div><p><strong>Technical Audit + Page Speed</strong> — full crawl analysis, CWV remediation, LCP fixes across key URLs</p></div>
+            <div class="timeline-item"><div class="timeline-dot"></div><p><strong>SERP Feature Targeting</strong> — featured snippets, sitelink repair, GMB optimisation, image &amp; video carousel</p></div>
+            <div class="timeline-item"><div class="timeline-dot"></div><p><strong>Off-page &amp; Authority</strong> — 900 backlinks from high-authority domains, 40+ Quora posts, local citation building</p></div>
+          </div>
+        </div>
+        <div class="cs-col">
+          <div class="cs-block">
+            <div class="cs-block-label">Execution Snapshot</div>
+            <p>Resolved the branded sitelink IIS error as an early quick win. Reduced homepage LCP from <em>12.4s to 2.9s</em> and registration page LCP from <em>10.9s to 4.6s</em>. De-indexed stale exhibitor pages and re-indexed a new exhibitor architecture that ranked in image and video carousels. Optimised GMB to generate <em>21,000+ profile interactions</em>. Captured featured snippets for high-intent queries and secured an X/Twitter carousel in the SERP.</p>
+          </div>
+          <div class="cs-block">
+            <div class="cs-block-label">Outcome & Learning</div>
+            <p>Every target was beaten — organic sessions hit <em>2× the goal</em> (61% vs 30% target), registrations via organic reached <em>36% vs a 15% target</em>, and GSC clicks grew 72% against a 30% benchmark. Key learning: <em>fixing high-visibility technical errors first</em> (broken sitelinks, slow LCP) compounded into outsized gains before content or link work even scaled.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SLIDE 2 — CASE STUDY 02 ═══ -->
+    <section class="slide" id="slide-2">
+      <div class="slide-tag">Case Study 02</div>
+      <div class="slide-title">UAE <span>B2B Marketplace</span></div>
+      <div class="cs-meta">
+        <span class="chip accent">Industry: B2B / Trade Directory</span>
+        <span class="chip">Duration: 6–12 months</span>
+        <span class="chip">Region: UAE</span>
+        <span class="chip green">Completed</span>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="num">+69%</div>
+          <div class="lbl">GSC Clicks Growth</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">+93%</div>
+          <div class="lbl">Impressions Growth</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">3×</div>
+          <div class="lbl">Top 10 Keyword Rankings</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="cs-grid">
+        <div class="cs-col">
+          <div class="cs-block">
+            <div class="cs-block-label">The Challenge</div>
+            <p>UAE's largest online B2B portal had a vast product and supplier catalogue, but organic visibility was <em>well below its market position</em>. The site competed in a keyword space saturated with global directories and thin listing pages — rankings were shallow, click-through rates were poor, and most high-intent commercial queries were dominated by better-optimised rivals.</p>
+          </div>
+          <div class="cs-block">
+            <div class="cs-block-label">Strategy Deployed</div>
+            <div class="timeline-item"><div class="timeline-dot"></div><p><strong>On-Page Optimisation</strong> — meta rewrites, heading structure, internal linking across category and listing pages</p></div>
+            <div class="timeline-item"><div class="timeline-dot"></div><p><strong>Content Strategy</strong> — targeted informational and commercial clusters aligned to buyer and supplier search intent</p></div>
+            <div class="timeline-item"><div class="timeline-dot"></div><p><strong>Keyword Prioritisation</strong> — mapped high-opportunity gaps where the site had impressions but no clicks, and pushed them into Top 10</p></div>
+          </div>
+        </div>
+        <div class="cs-col">
+          <div class="cs-block">
+            <div class="cs-block-label">Execution Snapshot</div>
+            <p>Audited and restructured on-page signals across the highest-traffic listing and category templates — changes that scaled across <em>thousands of pages</em> from a single optimisation pass. Paired this with a content programme targeting <em>supplier and buyer-intent queries</em> that competitors were ranking for but the client wasn't. Systematic keyword tracking identified the fastest-moving ranking opportunities to double down on each sprint.</p>
+          </div>
+          <div class="cs-block">
+            <div class="cs-block-label">Outcome & Learning</div>
+            <p>Clicks grew <em>69%</em> and impressions nearly doubled at <em>+93%</em> — strong signals that both ranking positions and SERP real estate expanded significantly. Top 10 keyword count tripled, validating the content and on-page approach. Key learning: on large directory sites, <em>template-level fixes compound fast</em> — solving one page pattern fixes thousands simultaneously.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SLIDE 3 — AFAQ AWARD ═══ -->
+    <section class="slide" id="slide-3">
+      <div class="slide-tag">Recognition</div>
+      <div class="slide-title">Afaq <span>Award</span></div>
+
+      <div class="award-hero">
+        <div class="award-left">
+          <div class="award-trophy">🏆</div>
+          <div class="award-name">Afaq Award<br>for Excellence</div>
+          <div class="award-year">CONTENT CATEGORY · 2023</div>
+          <div class="award-badge">Winner</div>
+        </div>
+
+        <div class="award-right">
+          <div class="award-desc">
+            <div class="cs-block-label" style="margin-bottom:10px;">About the Award</div>
+            <p>The <em>Afaq Award</em> recognises outstanding achievement in digital content across the Arab world. Our submission stood out for its <em>strategic depth, measurable impact, and creative execution</em> — earning recognition among hundreds of entries from regional and international agencies.</p>
+            <br>
+            <p>The winning content programme combined <em>data-led editorial planning, multilingual production, and SEO-first architecture</em> to deliver both organic performance and brand equity at scale.</p>
+          </div>
+
+          <div class="award-cols">
+            <div class="award-col">
+              <h4>What We Submitted</h4>
+              <ul>
+                <li>Long-form content strategy framework</li>
+                <li>Pillar + cluster architecture example</li>
+                <li>Organic traffic before/after data</li>
+                <li>Content production system overview</li>
+                <li>Editorial quality benchmarks</li>
+              </ul>
+            </div>
+            <div class="award-col">
+              <h4>Why It Won</h4>
+              <ul>
+                <li>Measurable ROI tied to content output</li>
+                <li>Multilingual SEO execution</li>
+                <li>Systematic repeatable process</li>
+                <li>Reader-first, not keyword-first approach</li>
+                <li>Linked to broader growth strategy</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SLIDE 4 — SEO OS ═══ -->
+    <section class="slide" id="slide-4">
+      <div class="slide-tag">Working Style</div>
+      <div class="slide-title">The <span>SEO OS</span></div>
+      <p style="font-size:13px;color:var(--muted);max-width:560px;line-height:1.6;">A fully systematised operating model built around 8 interconnected verticals — each with its own processes, SOPs, and feedback loops.</p>
+
+      <div class="os-grid">
+        <div class="os-card">
+          <div class="os-card-icon">🗺️</div>
+          <div class="os-card-title">SEO Strategy System</div>
+          <ul class="os-card-items">
+            <li>Market & competitor landscape</li>
+            <li>Opportunity mapping & prioritisation</li>
+            <li>Quarterly roadmap planning</li>
+            <li>OKR alignment with business goals</li>
+          </ul>
+        </div>
+        <div class="os-card">
+          <div class="os-card-icon">✍️</div>
+          <div class="os-card-title">Content Management System</div>
+          <ul class="os-card-items">
+            <li>Topic cluster architecture</li>
+            <li>Editorial calendar & brief system</li>
+            <li>Quality scoring rubric</li>
+            <li>Publish → refresh → prune cycle</li>
+          </ul>
+        </div>
+        <div class="os-card">
+          <div class="os-card-icon">⚙️</div>
+          <div class="os-card-title">Technical SEO System</div>
+          <ul class="os-card-items">
+            <li>Crawl budget & indexation control</li>
+            <li>Core Web Vitals monitoring</li>
+            <li>Schema & structured data rollout</li>
+            <li>Site architecture audits</li>
+          </ul>
+        </div>
+        <div class="os-card">
+          <div class="os-card-icon">🔗</div>
+          <div class="os-card-title">PR + Backlink System</div>
+          <ul class="os-card-items">
+            <li>Linkable asset creation</li>
+            <li>Journalist & editor outreach CRM</li>
+            <li>Digital PR campaign execution</li>
+            <li>Link quality monitoring</li>
+          </ul>
+        </div>
+        <div class="os-card">
+          <div class="os-card-icon">🤖</div>
+          <div class="os-card-title">LLM Visibility Vertical</div>
+          <ul class="os-card-items">
+            <li>AI citation tracking (GPT/Perplexity)</li>
+            <li>Entity & brand mention optimisation</li>
+            <li>Structured content for AI retrieval</li>
+            <li>Answer Engine Optimisation (AEO)</li>
+          </ul>
+        </div>
+        <div class="os-card">
+          <div class="os-card-icon">📊</div>
+          <div class="os-card-title">Tracking + Reporting System</div>
+          <ul class="os-card-items">
+            <li>Custom Looker Studio dashboards</li>
+            <li>Automated rank & traffic alerts</li>
+            <li>Weekly/monthly report cadence</li>
+            <li>Anomaly detection & feedback loop</li>
+          </ul>
+        </div>
+        <div class="os-card">
+          <div class="os-card-icon">📋</div>
+          <div class="os-card-title">Frameworks + SOPs</div>
+          <ul class="os-card-items">
+            <li>Situational playbooks by scenario</li>
+            <li>Onboarding & audit templates</li>
+            <li>Team delegation frameworks</li>
+            <li>Recovery SOPs (penalties, drops)</li>
+          </ul>
+        </div>
+        <div class="os-card">
+          <div class="os-card-icon">💼</div>
+          <div class="os-card-title">Business Development System</div>
+          <ul class="os-card-items">
+            <li>Market research & lead scoring</li>
+            <li>Outreach sequences & CRM flow</li>
+            <li>Proposal & pitch deck builder</li>
+            <li>Deal closure & onboarding handoff</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SLIDE 5 — DEMO WORK ═══ -->
+    <section class="slide" id="slide-5">
+      <div class="slide-tag">Sample Work</div>
+      <div class="slide-title">Demo <span>Audits</span></div>
+
+      <div class="demo-grid">
+
+        <!-- LIVE CARD -->
+        <div class="demo-card" onclick="window.open('https://www.notion.so/SEO-AI-Discoverability-Audit-D2C-Oral-Care-Brand-3728faf7a11280a48181cdc6b2633c72','_blank')">
+          <div class="demo-card-header">
+            <div class="demo-card-icon">🤖</div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;padding:3px 8px;border-radius:3px;background:rgba(212,168,83,0.1);border:1px solid rgba(212,168,83,0.3);color:var(--accent);">LIVE</span>
+              <div class="demo-card-arrow">↗</div>
+            </div>
+          </div>
+          <div class="demo-card-title">SEO & AI Discoverability Audit</div>
+          <div class="demo-card-desc">A full-scope audit for an Indian D2C oral care brand — covering technical infrastructure, on-page architecture, LLM citation tracking across ChatGPT, Gemini & Perplexity, entity clarity analysis, and a 90-day discoverability roadmap.</div>
+          <div class="demo-card-tags">
+            <span class="demo-tag">Semrush</span>
+            <span class="demo-tag">GSC</span>
+            <span class="demo-tag">AI Visibility</span>
+            <span class="demo-tag">Shopify</span>
+            <span class="demo-tag">AEO</span>
+          </div>
+          <div class="demo-card-cta">View Full Audit →</div>
+        </div>
+
+        <!-- COMING SOON — Technical SEO Audit -->
+        <div class="demo-card demo-card-soon">
+          <div class="demo-card-header">
+            <div class="demo-card-icon" style="opacity:0.4;">🔬</div>
+            <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;padding:3px 8px;border-radius:3px;background:var(--surface2);border:1px solid var(--border);color:var(--muted);">COMING SOON</span>
+          </div>
+          <div class="demo-card-title" style="opacity:0.4;">Technical SEO Audit</div>
+          <div class="demo-card-desc" style="opacity:0.4;">A full-stack technical audit covering crawlability, indexation logic, Core Web Vitals, site architecture, structured data gaps, and a prioritised remediation roadmap.</div>
+          <div class="demo-card-tags">
+            <span class="demo-tag">Screaming Frog</span>
+            <span class="demo-tag">GSC</span>
+            <span class="demo-tag">PageSpeed</span>
+            <span class="demo-tag">Schema</span>
+          </div>
+        </div>
+
+        <!-- COMING SOON — Content Audit -->
+        <div class="demo-card demo-card-soon">
+          <div class="demo-card-header">
+            <div class="demo-card-icon" style="opacity:0.4;">📝</div>
+            <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;padding:3px 8px;border-radius:3px;background:var(--surface2);border:1px solid var(--border);color:var(--muted);">COMING SOON</span>
+          </div>
+          <div class="demo-card-title" style="opacity:0.4;">Content Audit</div>
+          <div class="demo-card-desc" style="opacity:0.4;">A systematic evaluation of content across quality, intent alignment, and cannibalization — with a keep / improve / consolidate / prune decision matrix.</div>
+          <div class="demo-card-tags">
+            <span class="demo-tag">Semrush</span>
+            <span class="demo-tag">Ahrefs</span>
+            <span class="demo-tag">GSC</span>
+            <span class="demo-tag">GA4</span>
+          </div>
+        </div>
+
+        <!-- COMING SOON — Backlink Audit -->
+        <div class="demo-card demo-card-soon">
+          <div class="demo-card-header">
+            <div class="demo-card-icon" style="opacity:0.4;">🔗</div>
+            <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;padding:3px 8px;border-radius:3px;background:var(--surface2);border:1px solid var(--border);color:var(--muted);">COMING SOON</span>
+          </div>
+          <div class="demo-card-title" style="opacity:0.4;">Backlink Audit</div>
+          <div class="demo-card-desc" style="opacity:0.4;">A comprehensive link profile analysis: toxicity scoring, anchor text distribution, competitor gap analysis, and a 90-day link acquisition brief aligned to domain goals.</div>
+          <div class="demo-card-tags">
+            <span class="demo-tag">Ahrefs</span>
+            <span class="demo-tag">Majestic</span>
+            <span class="demo-tag">Moz</span>
+            <span class="demo-tag">Disavow</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══ SLIDE 7 — CONTACT ═══ -->
+    <section class="slide" id="slide-6">
+      <div class="slide-tag">Let's Talk</div>
+      <div class="slide-title">Get In <span>Touch</span></div>
+      <p style="font-size:14px;color:var(--muted);max-width:520px;line-height:1.7;margin-top:-8px;">If you're looking for an SEO professional who connects organic strategy to revenue — I'd love to hear from you.</p>
+
+      <div class="divider"></div>
+
+      <div style="display:flex;flex-direction:column;gap:16px;flex:1;justify-content:center;max-width:600px;">
+
+        <div class="cs-block" style="cursor:pointer;" onclick="window.location.href='mailto:sauveerr@gmail.com'">
+          <div class="cs-block-label">Email</div>
+          <p style="font-size:18px;font-family:'Bebas Neue',sans-serif;letter-spacing:2px;color:var(--accent);margin-top:4px;">sauveerr@gmail.com</p>
+          <p style="font-size:12px;color:var(--muted);margin-top:2px;">Click to open in mail client</p>
+        </div>
+
+        <div class="cs-block" style="cursor:pointer;" onclick="window.location.href='tel:+918318125014'">
+          <div class="cs-block-label">Phone</div>
+          <p style="font-size:18px;font-family:'Bebas Neue',sans-serif;letter-spacing:2px;color:var(--accent);margin-top:4px;">+91 83181 25014</p>
+          <p style="font-size:12px;color:var(--muted);margin-top:2px;">Click to call</p>
+        </div>
+
+        <div class="cs-block">
+          <div class="cs-block-label">Based In</div>
+          <p style="font-size:13px;color:#b0adb8;margin-top:4px;">Gurugram, India — available for <em>in-house, agency, and freelance</em> engagements globally.</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM BAR -->
+  <footer class="bottombar">
+    <div class="bb-dots" id="dots"></div>
+    <div class="bb-label" id="slideLabel">INTRO</div>
+    <div class="bb-controls">
+      <button class="bb-btn" id="prevBtn" onclick="goTo(current - 1)">←</button>
+      <button class="bb-btn" id="nextBtn" onclick="goTo(current + 1)">→</button>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  const LABELS = ['INTRO','CASE STUDY 01','CASE STUDY 02','AFAQ AWARD','SEO OS','DEMO WORK','CONTACT'];
+  const TOTAL = 7;
+  let current = 0;
+
+  function goTo(n) {
+    if (n < 0 || n >= TOTAL) return;
+    document.querySelectorAll('.slide').forEach((s,i) => s.classList.toggle('active', i === n));
+    document.querySelectorAll('.nav-pill').forEach((p,i) => p.classList.toggle('active', i === n));
+    document.querySelectorAll('.bb-dot').forEach((d,i) => d.classList.toggle('active', i === n));
+    document.getElementById('slideCount').textContent = String(n+1).padStart(2,'0') + ' / ' + String(TOTAL).padStart(2,'0');
+    document.getElementById('slideLabel').textContent = LABELS[n];
+    document.getElementById('prevBtn').disabled = n === 0;
+    document.getElementById('nextBtn').disabled = n === TOTAL - 1;
+    current = n;
+  }
+
+  // Build dots
+  const dotsEl = document.getElementById('dots');
+  for (let i = 0; i < TOTAL; i++) {
+    const d = document.createElement('div');
+    d.className = 'bb-dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goTo(i);
+    dotsEl.appendChild(d);
+  }
+
+  // Keyboard nav
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goTo(current + 1);
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   goTo(current - 1);
+  });
+
+  goTo(0);
+</script>
+</body>
+</html>
